@@ -1,5 +1,3 @@
-## Installation
-
 You can install the `Bisto` BinaryStorage library via NuGet Package Manager or the .NET CLI.
 
 ### NuGet Package Manager
