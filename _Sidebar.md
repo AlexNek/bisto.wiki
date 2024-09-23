@@ -5,3 +5,4 @@
 
 # New Section
 * [Old Page Name](free-blocks/Free-Block-Management.md)
+https://github.com/AlexNek/bisto/wiki/Free-Block-Management
