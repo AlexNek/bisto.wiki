@@ -1,5 +1,5 @@
 # Main Section
-* [Overview](home.md#overview)
+* [Overview](https://github.com/AlexNek/bisto/wiki#overview)
 * [Page 1](Page1)
 * [Page 2](Page2)
 
