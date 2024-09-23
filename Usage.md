@@ -1,5 +1,4 @@
-## Usage
-### Basic Usage
+# Basic Usage
 
 1. Create a new BinaryStorage instance:
 ```csharp
@@ -21,7 +20,7 @@ byte[] retrievedData = await storage.ReadAsync(address);
 ```csharp
 await storage.DeleteAsync(address);
 ```
-### Usage over interface
+# Usage over interface
 
 Here is an example of how to use the `IBinaryStorage` interface to manage binary data storage:
 
@@ -57,9 +56,9 @@ Here is an example of how to use the `IBinaryStorage` interface to manage binary
         }
     }
 ```
-## Advanced Usage
+# Advanced Usage
 
-### Custom Storage Options
+## Custom Storage Options
 
 You can customize the storage behavior by providing `StorageOptions`:
 
@@ -75,7 +74,7 @@ var options = new StorageOptions
 var storage = await BinaryStorage.CreateAsync("mydata.bin", new FileStreamProvider(), options: options);
 ```
 
-### Working with Root Blocks
+## Working with Root Blocks
 
 BinaryStorage supports a special root block for storing important data:
 ```csharp
@@ -85,10 +84,54 @@ await storage.WriteRootBlockAsync(rootData);
 // Read root block
 byte[] rootData = await storage.ReadRootBlockAsync();
 ```
-### Handling Inactivity
+## Handling Inactivity
 
 The system automatically manages stream resources based on inactivity:
 ```csharp
 // Manually close stream if needed
 await storage.CloseStreamIfNeededAsync();
 ```
+## Logging
+
+BinaryStorage integrates with Microsoft's `ILoggerFactory` interface. To enable logging:
+```csharp
+var loggerFactory = LoggerFactory.Create(builder => 
+{
+    builder.AddConsole();
+    // Add other log providers as needed
+});
+
+var storage = await BinaryStorage.CreateAsync("mydata.bin", new FileStreamProvider(), loggerFactory: loggerFactory);
+```
+
+```csharp
+Or with Serilog
+
+services.AddLogging(configure => { configure.AddSerilog(); });
+...
+public MyStorage(
+     IFileStreamProvider header,
+     ILoggerFactory? loggerFactory,
+     {
+        // Initialization  
+        ...
+     }
+```
+
+## Error Handling
+
+The system throws various exceptions for error conditions:
+
+- `DataException`: For data integrity issues.
+- `ArgumentNullException`: For null arguments.
+- Other standard .NET exceptions as appropriate.
+
+Always wrap operations in try-catch blocks and handle exceptions appropriately.
+
+## Disposal
+
+Proper disposal of BinaryStorage is crucial:
+
+await storage.DisposeAsync();
+
+This ensures all resources, including file streams and semaphores, are properly released.
